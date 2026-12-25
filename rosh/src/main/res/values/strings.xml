@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<resources>
+    <string name="RoshApp">RoshAll</string>
+    
+    <string name="judul_radio_telepon">Open Settings Radio</string>
+    <string name="judul_keluar_app">Exit app</string>
+    <string name="judul_gambar">Image Viewers</string>
+    <string name="judul_browser">Browser</string>
+    <string name="judul_terminal">Terminal Emulator</string>
+    <string name="judul_berkas">File Explorer</string>
+    <string name="judul_code">Code Editor</string>
+    <string name="judul_musik">Music Player</string>
+    <string name="judul_pdf">PDF Viewers</string>
+    <string name="judul_video">Video Player</string>
+    <string name="judul_list_font">Select Font</string>
+    <string name="judul_buka_browser">Open Browser</string>
+    <string name="judul_menu">~~ MainMenu ~~</string>
+    <string name="judul_bahasa">Language</string>
+    <string name="judul_nilai_aplikasi">Rate Us</string>
+    <string name="judul_lapor_dev">Send feedback</string>
+    
+    <string name="pesan_radio_telepon">Setting from uri will call, maybe your device not support</string>
+    <string name="pesan_keluar_app">You will exit app now?</string>
+    <string name="pesan_buka_browser">Action open with?</string>
+    
+    <string name="tombol_yakin">Sure</string>
+    <string name="tombol_batal">Cancel</string>
+    <string name="tombol_lokal_browser">Local Browser</string>
+    <string name="tombol_rosh_browser">Rosh Browser</string>
+</resources>

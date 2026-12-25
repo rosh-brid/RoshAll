@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<resources>
+    <color name="text">#000000</color>
+    <color name="bg">#ffffff</color>
+    <color name="pop">#aaaaaa</color>
+    <color name="log">#75000000</color>
+    
+    <color name="color_main">#ffaaff</color>
+    <color name="color_parent">#aaffff</color>
+    
+    <color name="log_main">#75ffaaff</color>
+    <color name="log_parent">#75aaffff</color>
+</resources>

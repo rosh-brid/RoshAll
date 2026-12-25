@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    
+    <uses-permission android:name="android.permission.INTERNET"/>
+    
+    <application
+        android:supportsRtl="true"
+        android:allowBackup="true"
+        android:icon="@mipmap/rosh_ikon"
+        android:roundIcon="@mipmap/rosh_ikon"
+        android:label="@string/RoshApp"
+        android:enableOnBackInvokedCallback="true"
+        android:theme="@style/RoshTheme">
+        
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+        
+        <activity
+            android:name=".Rosh"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity 
+            android:name="rosh.gambar.Gambar"
+            android:exported="true">
+               <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="rosh.browser.Browser"
+            android:hardwareAccelerated="true"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data
+                    android:scheme="content"
+                    android:mimeType="text/html" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data
+                    android:scheme="file"
+                    android:mimeType="text/html" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="rosh.musik.Musik"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="true">
+        </activity>
+        <activity
+            android:name="rosh.video.Video"
+            android:exported="true">
+        </activity>
+        <activity
+            android:name="rosh.code.Code"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="true">
+        </activity>
+        <activity
+            android:name="rosh.pdf.PDF"
+            android:exported="true">
+        </activity>
+        <activity
+            android:name="rosh.berkas.Berkas"
+            android:exported="true">
+        </activity>
+        <activity
+            android:name="rosh.terminal.Terminal"
+            android:exported="true">
+        </activity>
+    </application>
+</manifest>

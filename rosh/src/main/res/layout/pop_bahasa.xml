@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.widget.LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:layout_height="match_parent"
+	android:layout_width="match_parent"
+	android:background="@color/log"
+	android:gravity="center"
+	android:id="@+id/inti">
+
+	<android.widget.LinearLayout
+		android:layout_height="wrap_content"
+		android:layout_width="match_parent"
+		android:background="@drawable/bg_box"
+		android:padding="5dp"
+		android:layout_margin="15dp"
+		android:orientation="vertical"
+		android:backgroundTint="@color/pop"
+		android:id="@+id/anak">
+
+		<android.widget.LinearLayout
+			android:layout_height="wrap_content"
+			android:layout_width="match_parent"
+			android:gravity="center_vertical"
+			android:background="@color/log"
+			android:layout_margin="5dp"
+			android:padding="5dp">
+
+			<android.widget.ImageView
+				android:layout_height="25dp"
+				android:layout_width="25dp"
+				android:layout_marginEnd="10dp"
+				android:src="@drawable/translate"
+				android:layout_marginStart="10dp" />
+
+			<android.widget.TextView
+				android:layout_height="wrap_content"
+				android:layout_width="wrap_content"
+				android:textSize="16sp"
+				android:fontFamily="@font/alkdots_webfont"
+				android:textStyle="bold"
+				android:text="@string/judul_bahasa" />
+
+		</android.widget.LinearLayout>
+
+		<android.widget.ScrollView
+			android:layout_height="300dp"
+			android:layout_width="match_parent"
+			android:layout_margin="25dp">
+
+			<android.widget.GridLayout
+				android:layout_height="wrap_content"
+				android:layout_width="match_parent"
+				android:orientation="vertical"
+				android:id="@+id/grid" />
+
+		</android.widget.ScrollView>
+
+		<android.widget.LinearLayout
+			android:layout_height="wrap_content"
+			android:layout_width="match_parent"
+			android:gravity="end"
+			android:layout_margin="15dp">
+
+			<android.widget.TextView
+				android:layout_height="40dp"
+				android:layout_width="80dp"
+				android:gravity="center"
+				android:id="@+id/n"
+				android:text="@string/tombol_batal" />
+
+			<android.widget.TextView
+				android:layout_height="40dp"
+				android:layout_width="80dp"
+				android:gravity="center"
+				android:id="@+id/y"
+				android:text="Okay" />
+
+		</android.widget.LinearLayout>
+
+	</android.widget.LinearLayout>
+
+</android.widget.LinearLayout>

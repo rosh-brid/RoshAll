@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:app="http://schemas.android.com/apk/res-auto"
+     android:layout_height="match_parent"
+     android:layout_width="match_parent"
+     android:id="@+id/pusat">
+
+    <LinearLayout
+         android:layout_height="match_parent"
+         android:layout_width="match_parent"
+         android:orientation="vertical">
+
+        <FrameLayout
+             android:layout_height="50dp"
+             android:layout_width="match_parent"
+             android:background="@color/bg">
+
+            <ImageView
+                 android:layout_height="30dp"
+                 android:layout_width="30dp"
+                 android:src="@drawable/nav"
+                 android:layout_marginStart="10dp"
+                 android:layout_gravity="center_vertical|start"
+                 android:id="@+id/nav" />
+
+            <LinearLayout
+                 android:layout_height="wrap_content"
+                 android:layout_width="wrap_content"
+                 android:gravity="center"
+                 android:layout_gravity="center">
+
+                <ImageView
+                     android:layout_height="25dp"
+                     android:layout_width="25dp"
+                     android:src="@drawable/ikon"
+                     android:layout_margin="5dp" />
+
+                <TextView
+                     android:layout_height="wrap_content"
+                     android:layout_width="wrap_content"
+                     android:textSize="17sp"
+                     android:fontFamily="@font/alkdots_webfont"
+                     android:textStyle="bold"
+                     android:text="@string/RoshApp" />
+
+            </LinearLayout>
+
+            <ImageView
+                 android:layout_height="30dp"
+                 android:layout_width="30dp"
+                 android:layout_marginEnd="10dp"
+                 android:src="@drawable/github"
+                 android:id="@+id/github"
+                 android:layout_gravity="center_vertical|end" />
+
+        </FrameLayout>
+
+        <ScrollView
+             android:layout_height="match_parent"
+             android:layout_width="match_parent"
+             android:background="@drawable/bg_gradient">
+
+            <GridLayout
+                 android:layout_height="wrap_content"
+                 android:layout_width="wrap_content"
+                 android:layout_gravity="center_horizontal"
+                 android:columnCount="3">
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="wrap_content"
+                     android:gravity="center"
+                     android:layout_margin="10dp"
+                     android:padding="5dp"
+                     android:orientation="vertical"
+                     android:id="@+id/berkas">
+
+                    <ImageView
+                         android:layout_height="25dp"
+                         android:layout_width="25dp"
+                         android:src="@drawable/folder_search" />
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="80dp"
+                         android:gravity="center"
+                         android:textSize="14sp"
+                         android:maxLines="1"
+                         android:textStyle="italic"
+                         android:text="@string/judul_berkas" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="wrap_content"
+                     android:gravity="center"
+                     android:layout_margin="10dp"
+                     android:padding="5dp"
+                     android:orientation="vertical"
+                     android:id="@+id/terminal">
+
+                    <ImageView
+                         android:layout_height="25dp"
+                         android:layout_width="25dp"
+                         android:src="@drawable/terminal" />
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="80dp"
+                         android:gravity="center"
+                         android:textSize="14sp"
+                         android:maxLines="1"
+                         android:textStyle="italic"
+                         android:text="@string/judul_terminal" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="wrap_content"
+                     android:gravity="center"
+                     android:layout_margin="10dp"
+                     android:padding="5dp"
+                     android:orientation="vertical"
+                     android:id="@+id/browser">
+
+                    <ImageView
+                         android:layout_height="25dp"
+                         android:layout_width="25dp"
+                         android:src="@drawable/browser" />
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="80dp"
+                         android:gravity="center"
+                         android:textSize="14sp"
+                         android:maxLines="1"
+                         android:textStyle="italic"
+                         android:text="@string/judul_browser" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="wrap_content"
+                     android:gravity="center"
+                     android:layout_margin="10dp"
+                     android:padding="5dp"
+                     android:orientation="vertical"
+                     android:id="@+id/gambar">
+
+                    <ImageView
+                         android:layout_height="25dp"
+                         android:layout_width="25dp"
+                         android:src="@drawable/photo_search" />
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="80dp"
+                         android:gravity="center"
+                         android:textSize="14sp"
+                         android:maxLines="1"
+                         android:textStyle="italic"
+                         android:text="@string/judul_gambar" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="wrap_content"
+                     android:gravity="center"
+                     android:layout_margin="10dp"
+                     android:padding="5dp"
+                     android:orientation="vertical"
+                     android:id="@+id/musik">
+
+                    <ImageView
+                         android:layout_height="25dp"
+                         android:layout_width="25dp"
+                         android:src="@drawable/music_search" />
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="80dp"
+                         android:gravity="center"
+                         android:textSize="14sp"
+                         android:maxLines="1"
+                         android:textStyle="italic"
+                         android:text="@string/judul_musik" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="wrap_content"
+                     android:gravity="center"
+                     android:layout_margin="10dp"
+                     android:padding="5dp"
+                     android:orientation="vertical"
+                     android:id="@+id/video">
+
+                    <ImageView
+                         android:layout_height="25dp"
+                         android:layout_width="25dp"
+                         android:src="@drawable/play_circle" />
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="80dp"
+                         android:gravity="center"
+                         android:textSize="14sp"
+                         android:maxLines="1"
+                         android:textStyle="italic"
+                         android:text="@string/judul_video" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="wrap_content"
+                     android:gravity="center"
+                     android:layout_margin="10dp"
+                     android:padding="5dp"
+                     android:orientation="vertical"
+                     android:id="@+id/code">
+
+                    <ImageView
+                         android:layout_height="25dp"
+                         android:layout_width="25dp"
+                         android:src="@drawable/code_editor" />
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="80dp"
+                         android:gravity="center"
+                         android:textSize="14sp"
+                         android:maxLines="1"
+                         android:textStyle="italic"
+                         android:text="@string/judul_code" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="wrap_content"
+                     android:gravity="center"
+                     android:layout_margin="10dp"
+                     android:padding="5dp"
+                     android:orientation="vertical"
+                     android:id="@+id/pdf">
+
+                    <ImageView
+                         android:layout_height="25dp"
+                         android:layout_width="25dp"
+                         android:src="@drawable/pdf" />
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="80dp"
+                         android:gravity="center"
+                         android:textSize="14sp"
+                         android:maxLines="1"
+                         android:textStyle="italic"
+                         android:text="@string/judul_pdf" />
+
+                </LinearLayout>
+
+            </GridLayout>
+
+        </ScrollView>
+
+    </LinearLayout>
+
+    <LinearLayout
+         android:layout_height="match_parent"
+         android:layout_width="310dp"
+         android:background="@color/bg"
+         android:orientation="vertical"
+         android:layout_gravity="start">
+
+        <FrameLayout
+             android:layout_height="50dp"
+             android:layout_width="match_parent"
+             android:background="@drawable/bg_card"
+             android:layout_margin="10dp">
+
+            <ImageView
+                 android:layout_height="30dp"
+                 android:layout_width="30dp"
+                 android:src="@drawable/exit"
+                 android:layout_marginStart="10dp"
+                 android:layout_gravity="center_vertical|start"
+                 android:id="@+id/keluar" />
+
+            <LinearLayout
+                 android:layout_height="wrap_content"
+                 android:layout_width="wrap_content"
+                 android:gravity="center"
+                 android:id="@+id/tema"
+                 android:layout_gravity="center">
+
+                <ImageView
+                     android:layout_height="25dp"
+                     android:layout_width="25dp"
+                     android:src="@drawable/sun"
+                     android:layout_margin="5dp"
+                     android:id="@+id/gambar_tema" />
+
+                <TextView
+                     android:layout_height="wrap_content"
+                     android:layout_width="wrap_content"
+                     android:textSize="17sp"
+                     android:id="@+id/nama_tema"
+                     android:textStyle="bold"
+                     android:text="Dark" />
+
+            </LinearLayout>
+
+            <ImageView
+                 android:layout_height="30dp"
+                 android:layout_width="30dp"
+                 android:layout_marginEnd="10dp"
+                 android:src="@drawable/close"
+                 android:id="@+id/tutup"
+                 android:layout_gravity="center_vertical|end" />
+
+        </FrameLayout>
+
+        <TextView
+             android:layout_height="wrap_content"
+             android:layout_width="wrap_content"
+             android:textSize="16sp"
+             android:textColor="@color/color_main"
+             android:layout_marginTop="20dp"
+             android:textStyle="italic"
+             android:layout_gravity="center_horizontal"
+             android:text="@string/judul_menu" />
+
+        <ScrollView
+             android:layout_height="match_parent"
+             android:layout_width="match_parent">
+
+            <GridLayout
+                 android:layout_height="match_parent"
+                 android:layout_width="match_parent"
+                 android:orientation="vertical">
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="match_parent"
+                     android:gravity="center_vertical"
+                     android:padding="10dp"
+                     android:layout_margin="10dp"
+                     android:id="@+id/font">
+
+                    <ImageView
+                         android:layout_height="25dp"
+                         android:layout_width="25dp"
+                         android:src="@drawable/font"
+                         android:layout_marginEnd="20dp" />
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="wrap_content"
+                         android:textSize="14sp"
+                         android:textStyle="italic|bold"
+                         android:text="@string/judul_list_font" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="match_parent"
+                     android:gravity="center_vertical"
+                     android:padding="10dp"
+                     android:layout_margin="10dp"
+                     android:id="@+id/radio">
+
+                    <ImageView
+                         android:layout_height="25dp"
+                         android:layout_width="25dp"
+                         android:src="@drawable/decpreted_phone"
+                         android:layout_marginEnd="20dp" />
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="wrap_content"
+                         android:textSize="14sp"
+                         android:textStyle="italic|bold"
+                         android:text="@string/judul_radio_telepon" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="match_parent"
+                     android:gravity="center_vertical"
+                     android:padding="10dp"
+                     android:layout_margin="10dp"
+                     android:id="@+id/bahasa">
+
+                    <ImageView
+                         android:layout_height="25dp"
+                         android:layout_width="25dp"
+                         android:src="@drawable/translate"
+                         android:layout_marginEnd="20dp" />
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="wrap_content"
+                         android:textSize="14sp"
+                         android:textStyle="italic|bold"
+                         android:text="@string/judul_bahasa" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="match_parent"
+                     android:gravity="center_vertical"
+                     android:padding="10dp"
+                     android:layout_margin="10dp"
+                     android:id="@+id/rate">
+
+                    <ImageView
+                         android:layout_height="25dp"
+                         android:layout_width="25dp"
+                         android:src="@drawable/star"
+                         android:layout_marginEnd="20dp" />
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="wrap_content"
+                         android:textSize="14sp"
+                         android:textStyle="italic|bold"
+                         android:text="@string/judul_nilai_aplikasi" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="match_parent"
+                     android:gravity="center_vertical"
+                     android:padding="10dp"
+                     android:layout_margin="10dp"
+                     android:id="@+id/lapor">
+
+                    <ImageView
+                         android:layout_height="25dp"
+                         android:layout_width="25dp"
+                         android:src="@drawable/message_report"
+                         android:layout_marginEnd="20dp" />
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="wrap_content"
+                         android:textSize="14sp"
+                         android:textStyle="italic|bold"
+                         android:text="@string/judul_lapor_dev" />
+
+                </LinearLayout>
+
+            </GridLayout>
+
+        </ScrollView>
+
+    </LinearLayout>
+
+</androidx.drawerlayout.widget.DrawerLayout>
