@@ -86,6 +86,19 @@ class myClass : RoshActivity(){
 
 ```
 
+> Auto Icon for file
+```kotlin
+import lib.view.IconFile
+
+val img = findViewById<ImageView>(R.id.img)
+val icf = IconFile(this)
+
+icf.setFile(myFile) //if use file
+icf.setUri(myUri) //if use Uri
+
+img.setImageResource(icf.getSource())
+```
+
 > Dialog
 
 ```kotlin
