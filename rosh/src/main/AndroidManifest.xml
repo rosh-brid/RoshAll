@@ -105,5 +105,10 @@
             android:name="rosh.terminal.Terminal"
             android:exported="true">
         </activity>
+        <activity
+            android:name="rosh.ai.Asisten"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="true">
+        </activity>
     </application>
 </manifest>

@@ -57,6 +57,35 @@ See the "LICENSE" (LICENSE) file for licensing information.
 <lib.widget.TerminalView/>
 ```
 
+> Progressbar Infinity
+```xml
+<lib.widget.SnackBar/>
+```
+
+> TreeView (FolderView)
+```xml
+<lib.widget.FolderView/>
+```
+
+```kotlin
+import lib.widget.FolderView
+
+class myClass : RoshActivity(){
+
+    private lateinit var folderView:FolderView
+
+    override fun onCreate(savedInstanceState:Bundle?){
+        super.onCreate(savedInstanceState)
+        setView(R.layout.my_view)
+        folderView = findViewById(R.id.folder_view)
+        
+        folderView.setFile(myfile) //if use file content
+        folderView.setUri(myUri) //if use uri content
+    }
+}
+
+```
+
 > Dialog
 
 ```kotlin
@@ -76,6 +105,18 @@ import lib.app.RoshActivity
 
 class MyClass : RoshActivity(){
     //without edge(auto)
+    override fun onCreate(savedInstanceState:Bundle?){
+        super.onCreate(savedInstanceState)
+        setView(R.layout.mylayout) //setContentView
+        
+        myButton()
+    }
+    
+    private fun myButton(){
+        backPressedSystem{  //rosh library
+            //android system back
+        }
+    }
 }
 
 ```

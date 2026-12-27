@@ -322,5 +322,9 @@ class Rosh : RoshActivity(){
         Click(findViewById<LinearLayout>(R.id.lapor)).one {
             KirimPesanDev()
         }
+        
+        Click(findViewById<LinearLayout>(R.id.asisten)).one {
+            startActivity(Intent(this, rosh.ai.Asisten::class.java))
+        }
     }
 }

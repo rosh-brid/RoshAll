@@ -49,6 +49,7 @@ dependencies {
     implementation(project(":berkas"))
     implementation(project(":terminal"))
     implementation(project(":code"))
+    implementation(project(":asisten"))
 
     implementation("androidx.constraintlayout:constraintlayout:2.2.1")
     implementation("androidx.appcompat:appcompat:1.7.1")

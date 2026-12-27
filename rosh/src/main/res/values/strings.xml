@@ -12,6 +12,7 @@
     <string name="judul_musik">Music Player</string>
     <string name="judul_pdf">PDF Viewers</string>
     <string name="judul_video">Video Player</string>
+    <string name="judul_asisten">Assistant</string>
     <string name="judul_list_font">Select Font</string>
     <string name="judul_buka_browser">Open Browser</string>
     <string name="judul_menu">~~ MainMenu ~~</string>

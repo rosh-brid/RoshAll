@@ -21,5 +21,6 @@ include(
   ":rosh", ":lib",":gambar",
   ":terminal", ":browser", ":video",
   ":musik", ":berkas", ":pdf",
-  ":code"
+  ":code",":asisten"
 )
+
