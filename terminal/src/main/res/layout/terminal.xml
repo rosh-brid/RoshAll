@@ -24,6 +24,29 @@
                  android:id="@+id/nav"
                  android:layout_gravity="center_vertical|start" />
 
+            <LinearLayout
+                 android:layout_height="wrap_content"
+                 android:layout_width="wrap_content"
+                 android:gravity="center"
+                 android:layout_marginStart="60dp"
+                 android:layout_gravity="center_vertical|start">
+
+                <ImageView
+                     android:layout_height="25dp"
+                     android:layout_width="25dp"
+                     android:layout_marginEnd="5dp"
+                     android:src="@drawable/terminal" />
+
+                <TextView
+                     android:layout_height="wrap_content"
+                     android:layout_width="wrap_content"
+                     android:textSize="16sp"
+                     android:fontFamily="@font/alkdots"
+                     android:textStyle="bold"
+                     android:text="Terminal Emulator" />
+
+            </LinearLayout>
+
         </FrameLayout>
 
         <FrameLayout
@@ -61,7 +84,38 @@
                  android:id="@+id/keluar"
                  android:layout_gravity="center_vertical|start" />
 
+            <TextView
+                 android:layout_height="wrap_content"
+                 android:layout_width="wrap_content"
+                 android:background="@color/text"
+                 android:padding="5dp"
+                 android:textColor="@color/bg"
+                 android:text="+ New Session"
+                 android:layout_gravity="center" />
+
+            <ImageView
+                 android:layout_height="30dp"
+                 android:layout_width="30dp"
+                 android:src="@drawable/close"
+                 android:layout_marginEnd="10dp"
+                 android:id="@+id/tutup"
+                 android:layout_gravity="center_vertical|end" />
+
         </FrameLayout>
+
+        <ScrollView
+             android:layout_height="match_parent"
+             android:layout_width="match_parent">
+
+            <GridLayout
+                 android:layout_height="match_parent"
+                 android:layout_width="match_parent"
+                 android:orientation="vertical"
+                 android:id="@+id/grid_sesi">
+
+            </GridLayout>
+
+        </ScrollView>
 
     </LinearLayout>
 

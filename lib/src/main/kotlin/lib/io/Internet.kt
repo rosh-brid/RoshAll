@@ -1,34 +1,32 @@
 package lib.io
 
 import android.app.Activity
-import android.app.AlertDialog
 import android.net.Uri
+
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
 import lib.app.Dialog
 import java.io.File
-import java.io.FileOutputStream
 import java.io.IOException
-import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.concurrent.atomic.AtomicBoolean
 
 class Internet(private val kelas: Activity) {
 
+    private class Tugas {
+        val batal = AtomicBoolean(false)
+        @Volatile var koneksi: HttpURLConnection? = null
+    }
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-
-    private var pesan: String = ""
-    private var persen: Int = 0
-
-    private var activeDialog: AlertDialog? = null
-    private var downloadJob: Job? = null
-    private var activeConnection: HttpURLConnection? = null
-    @Volatile private var cancelRequested: Boolean = false
+    private var tugasAktif: Tugas? = null
+    private var dialogAktif: Dialog? = null
 
     fun pingTest(
         targetUrl: String = "https://clients3.google.com/generate_204",
@@ -36,16 +34,14 @@ class Internet(private val kelas: Activity) {
         onResult: (Boolean) -> Unit
     ) {
         scope.launch {
-            val reachable = withContext(Dispatchers.IO) {
+            val tersambung = withContext(Dispatchers.IO) {
                 var conn: HttpURLConnection? = null
                 try {
                     conn = (URL(targetUrl).openConnection() as HttpURLConnection).apply {
                         requestMethod = "HEAD"
                         connectTimeout = timeoutMs
                         readTimeout = timeoutMs
-                        instanceFollowRedirects = true
                     }
-                    conn.connect()
                     conn.responseCode in 200..399
                 } catch (_: Exception) {
                     false
@@ -53,9 +49,7 @@ class Internet(private val kelas: Activity) {
                     conn?.disconnect()
                 }
             }
-            if (!kelas.isFinishing && !kelas.isDestroyed) {
-                onResult(reachable)
-            }
+            if (hidup()) onResult(tersambung)
         }
     }
 
@@ -65,34 +59,10 @@ class Internet(private val kelas: Activity) {
         onComplete: ((Result<File>) -> Unit)? = null
     ) {
         scope.launch {
-            val result = withContext(Dispatchers.IO) {
-                var conn: HttpURLConnection? = null
-                try {
-                    val dir = File(jalur).apply { mkdirs() }
-                    val fileName = suggestFileName(link, fallback = "page.html")
-                    val outFile = File(dir, fileName)
-
-                    conn = openConnection(link)
-                    val code = conn.responseCode
-                    if (code !in 200..299) {
-                        return@withContext Result.failure<File>(IOException("HTTP $code"))
-                    }
-
-                    conn.inputStream.use { input ->
-                        FileOutputStream(outFile).use { output ->
-                            copyStream(input, output, totalBytes = conn.contentLengthLong)
-                        }
-                    }
-                    Result.success(outFile)
-                } catch (e: Exception) {
-                    Result.failure(e)
-                } finally {
-                    conn?.disconnect()
-                }
+            val hasil = withContext(Dispatchers.IO) {
+                simpan(link, jalur, "page.html", Tugas())
             }
-            if (!kelas.isFinishing && !kelas.isDestroyed) {
-                onComplete?.invoke(result)
-            }
+            if (hidup()) onComplete?.invoke(hasil)
         }
     }
 
@@ -101,64 +71,32 @@ class Internet(private val kelas: Activity) {
         jalur: String = "/sdcard/Download",
         onComplete: ((Result<File>) -> Unit)? = null
     ) {
-        downloadJob?.cancel()
-        cancelRequested = false
-        pesan = "Menyiapkan unduhan..."
-        persen = 0
-        showDialog()
+        cancelDownload()
+        dismissDialog()
 
-        downloadJob = scope.launch {
-            val result = withContext(Dispatchers.IO) {
-                var conn: HttpURLConnection? = null
-                var outFile: File? = null
-                try {
-                    val dir = File(jalur).apply { mkdirs() }
-                    val fileName = suggestFileName(link, fallback = "download.bin")
-                    outFile = File(dir, fileName)
+        val tugas = Tugas()
+        tugasAktif = tugas
+        val dialog = start("Menyiapkan unduhan...")
 
-                    conn = openConnection(link).also { activeConnection = it }
-                    val code = conn.responseCode
-                    if (code !in 200..299) {
-                        return@withContext Result.failure<File>(IOException("HTTP $code"))
-                    }
-
-                    val totalBytes = conn.contentLengthLong
-                    updateProgress("Mengunduh $fileName...", 0)
-
-                    conn.inputStream.use { input ->
-                        FileOutputStream(outFile).use { output ->
-                            copyStream(input, output, totalBytes) { downloaded, total ->
-                                if (total > 0L) {
-                                    val pct = ((downloaded * 100L) / total).toInt().coerceIn(0, 100)
-                                    updateProgress("Mengunduh $fileName...", pct)
-                                } else {
-                                    updateProgress("Mengunduh ${downloaded / 1024} KB...", 0)
-                                }
-                            }
-                        }
-                    }
-
-                    if (cancelRequested) {
-                        outFile.delete()
-                        Result.failure(IOException("Download dibatalkan"))
-                    } else {
-                        updateProgress("Selesai: $fileName", 100)
-                        Result.success(outFile)
-                    }
-                } catch (e: Exception) {
-                    outFile?.delete()
-                    Result.failure(e)
-                } finally {
-                    activeConnection = null
-                    conn?.disconnect()
+        scope.launch {
+            val hasil = withContext(Dispatchers.IO) {
+                simpan(link, jalur, "download.bin", tugas) { teks ->
+                    scope.launch { dialog.setMessage(teks) }
                 }
             }
-
-            if (!kelas.isFinishing && !kelas.isDestroyed) {
+            // Unduhan lama tidak boleh menutup dialog unduhan baru
+            if (tugasAktif === tugas) {
+                tugasAktif = null
                 dismissDialog()
-                onComplete?.invoke(result)
             }
+            if (hidup()) onComplete?.invoke(hasil)
         }
+    }
+
+    fun cancelDownload() {
+        val tugas = tugasAktif ?: return
+        tugas.batal.set(true)
+        tugas.koneksi?.disconnect()
     }
 
     fun release() {
@@ -167,92 +105,89 @@ class Internet(private val kelas: Activity) {
         scope.cancel()
     }
 
-    private fun cancelDownload() {
-        cancelRequested = true
-        downloadJob?.cancel()
-        activeConnection?.disconnect()
-        pesan = "Membatalkan..."
-    }
-
-    private suspend fun updateProgress(message: String, percent: Int) {
-        withContext(Dispatchers.Main.immediate) {
-            pesan = message
-            persen = percent
-            showDialog()
-        }
-    }
-
-    private fun showDialog() {
-        if (kelas.isFinishing || kelas.isDestroyed) return
-        dismissDialog()
-
-        // Assumes lib.app.Dialog exposes/returns an AlertDialog or compatible builder;
-        // adjust if your wrapper's show() returns Unit instead of AlertDialog.
-        val built = Dialog(kelas)
+    private fun start(teks: String): Dialog {
+        val dialog = Dialog(kelas)
             .setTitle("Download")
-            .setMessage("$pesan\n$persen%")
-            .setPositiveButton("Hide") {
-                dismissDialog()
-                null
-            }
-            .setNegativeButton("Cancel Download") {
-                cancelDownload()
-                dismissDialog()
-                null
-            }
-            .show()
-
-        if (built is AlertDialog) {
-            activeDialog = built
-        }
+            .setMessage(teks)
+            .setPositiveButton("Hide")
+            .setNegativeButton("Cancel") { cancelDownload() }
+        if (hidup()) dialog.show()
+        dialogAktif = dialog
+        return dialog
     }
 
     private fun dismissDialog() {
-        activeDialog?.dismiss()
-        activeDialog = null
+        dialogAktif?.dismiss()
+        dialogAktif = null
     }
 
-    private fun openConnection(link: String): HttpURLConnection {
-        return (URL(link).openConnection() as HttpURLConnection).apply {
-            requestMethod = "GET"
-            connectTimeout = 15_000
-            readTimeout = 30_000
-            instanceFollowRedirects = true
-            setRequestProperty("User-Agent", "Mozilla/5.0 (Android)")
-        }
-    }
+    private fun hidup() = !kelas.isFinishing && !kelas.isDestroyed
 
-    private fun copyStream(
-        input: InputStream,
-        output: FileOutputStream,
-        totalBytes: Long,
-        onProgress: (suspend (downloaded: Long, total: Long) -> Unit)? = null
-    ) {
-        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-        var downloaded = 0L
-        var lastReportedPct = -1
+    // Dijalankan di Dispatchers.IO
+    private fun simpan(
+        link: String,
+        jalur: String,
+        namaCadangan: String,
+        tugas: Tugas,
+        onProgress: ((String) -> Unit)? = null
+    ): Result<File> {
+        var sementara: File? = null
+        return try {
+            val folder = File(jalur)
+            if (!folder.isDirectory && !folder.mkdirs()) {
+                throw IOException("Tidak bisa membuat folder $jalur")
+            }
+            val nama = Uri.parse(link).lastPathSegment
+                ?.substringAfterLast('/')
+                ?.takeUnless { it.isBlank() || it == "." || it == ".." }
+                ?: namaCadangan
+            val tujuan = File(folder, nama)
+            val part = File.createTempFile("unduh", ".part", folder)
+            sementara = part
 
-        while (!cancelRequested) {
-            val read = input.read(buffer)
-            if (read == -1) break
-            output.write(buffer, 0, read)
-            downloaded += read
+            val conn = (URL(link).openConnection() as HttpURLConnection).apply {
+                connectTimeout = 15_000
+                readTimeout = 30_000
+                setRequestProperty("User-Agent", "Mozilla/5.0 (Android)")
+            }
+            tugas.koneksi = conn
+            if (conn.responseCode !in 200..299) {
+                throw IOException("HTTP ${conn.responseCode}")
+            }
 
-            if (onProgress != null && totalBytes > 0L) {
-                val pct = ((downloaded * 100L) / totalBytes).toInt().coerceIn(0, 100)
-                if (pct != lastReportedPct) {
-                    lastReportedPct = pct
-                    scope.launch { onProgress(downloaded, totalBytes) }
+            val total = conn.contentLengthLong
+            var terunduh = 0L
+            var terakhir = -1L
+            conn.inputStream.use { input ->
+                part.outputStream().use { output ->
+                    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                    while (!tugas.batal.get()) {
+                        val n = input.read(buffer)
+                        if (n == -1) break
+                        output.write(buffer, 0, n)
+                        terunduh += n
+
+                        // Per 1%, atau per 100 KB jika ukuran tidak diketahui
+                        val langkah = if (total > 0) terunduh * 100 / total else terunduh / 102_400
+                        if (langkah != terakhir) {
+                            terakhir = langkah
+                            val info = if (total > 0) "$langkah%" else "${terunduh / 1024} KB"
+                            onProgress?.invoke("Mengunduh $nama...\n$info")
+                        }
+                    }
                 }
             }
+
+            if (tugas.batal.get()) throw IOException("Download dibatalkan")
+            if (total > 0 && terunduh < total) throw IOException("Unduhan tidak lengkap")
+            if (!part.renameTo(tujuan)) throw IOException("Gagal menyimpan $nama")
+            Result.success(tujuan)
+        } catch (e: Exception) {
+            sementara?.delete()
+            Result.failure(if (tugas.batal.get()) IOException("Download dibatalkan") else e)
+        } finally {
+            tugas.koneksi?.disconnect()
+            tugas.koneksi = null
         }
-        output.flush()
     }
-
-    private fun suggestFileName(link: String, fallback: String): String {
-        val lastSegment = Uri.parse(link).lastPathSegment?.substringAfterLast('/')
-        return lastSegment?.takeIf { it.isNotBlank() } ?: fallback
-    }
-
-    private fun start(): String = ""
 }

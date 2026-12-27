@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HorizontalScrollView
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:app="http://schemas.android.com/apk/res-auto"
+     android:layout_height="wrap_content"
+     android:layout_width="match_parent"
+     android:background="@drawable/bg_card"
+     android:layout_margin="1dp"
+     android:backgroundTint="@color/log"
+     android:id="@+id/scroll">
+
+    <GridLayout
+         android:layout_height="wrap_content"
+         android:layout_width="match_parent"
+         android:orientation="vertical"
+         android:columnCount="2"
+         android:id="@+id/grid">
+
+        <ImageView
+             android:layout_height="30dp"
+             android:layout_width="30dp"
+             android:src="@drawable/space_bar"
+             android:layout_margin="3dp"
+             android:id="@+id/tab" />
+
+        <ImageView
+             android:layout_height="30dp"
+             android:layout_width="30dp"
+             android:src="@drawable/space_bar"
+             android:layout_margin="3dp"
+             android:id="@+id/spasi" />
+
+        <TextView
+             android:layout_height="30dp"
+             android:layout_width="30dp"
+             android:gravity="center"
+             android:layout_margin="3dp"
+             android:textSize="16sp"
+             android:textStyle="bold"
+             android:id="@+id/kurawa_awal"
+             android:text="{" />
+
+    </GridLayout>
+
+</HorizontalScrollView>

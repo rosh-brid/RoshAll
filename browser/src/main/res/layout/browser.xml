@@ -8,19 +8,286 @@
 
     <LinearLayout
          android:layout_height="match_parent"
-         android:layout_width="match_parent">
+         android:layout_width="match_parent"
+         android:orientation="vertical">
+
+        <FrameLayout
+             android:layout_height="50dp"
+             android:layout_width="match_parent"
+             android:background="@color/bg">
+
+            <ImageView
+                 android:layout_height="30dp"
+                 android:layout_width="30dp"
+                 android:src="@drawable/nav"
+                 android:layout_marginStart="10dp"
+                 android:id="@+id/nav"
+                 android:layout_gravity="center_vertical|start" />
+
+            <LinearLayout
+                 android:layout_height="wrap_content"
+                 android:layout_width="wrap_content"
+                 android:gravity="center"
+                 android:layout_marginStart="50dp"
+                 android:layout_gravity="center_vertical|start">
+
+                <ImageView
+                     android:layout_height="25dp"
+                     android:layout_width="25dp"
+                     android:src="@drawable/browser"
+                     android:layout_marginEnd="5dp" />
+
+                <TextView
+                     android:layout_height="wrap_content"
+                     android:layout_width="wrap_content"
+                     android:layout_marginEnd="10dp"
+                     android:fontFamily="@font/alkdots"
+                     android:textSize="16sp"
+                     android:text="@string/browser_app"
+                     android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                 android:layout_height="wrap_content"
+                 android:layout_width="wrap_content"
+                 android:layout_marginEnd="10dp"
+                 android:gravity="center|center_vertical"
+                 android:layout_gravity="end|center_vertical">
+
+                <TextView
+                     android:layout_height="wrap_content"
+                     android:layout_width="wrap_content"
+                     android:layout_marginEnd="10dp"
+                     android:textSize="15sp"
+                     android:maxLines="1"
+                     android:text="https://www.google.com"
+                     android:id="@+id/link"
+                     android:textStyle="italic" />
+
+                <ImageView
+                     android:layout_height="30dp"
+                     android:layout_width="30dp"
+                     android:src="@drawable/share"
+                     android:id="@+id/bagi" />
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+        <LinearLayout
+             android:layout_height="7dp"
+             android:layout_width="match_parent"
+             android:background="@color/color_main"
+             android:id="@+id/root_proses">
+
+            <LinearLayout
+                 android:layout_height="match_parent"
+                 android:layout_width="200dp"
+                 android:background="@color/color_parent"
+                 android:id="@+id/anak_proses">
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <android.webkit.WebView
+             android:layout_height="match_parent"
+             android:layout_width="match_parent"
+             android:id="@+id/web">
+
+        </android.webkit.WebView>
 
     </LinearLayout>
 
     <LinearLayout
          android:layout_height="match_parent"
-         android:layout_width="310dp">
+         android:layout_width="310dp"
+         android:background="@color/bg"
+         android:orientation="vertical"
+         android:layout_gravity="start">
 
         <FrameLayout
              android:layout_height="50dp"
-             android:layout_width="match_parent">
+             android:layout_width="match_parent"
+             android:background="@drawable/bg_card"
+             android:layout_margin="10dp">
+
+            <ImageView
+                 android:layout_height="30dp"
+                 android:layout_width="30dp"
+                 android:src="@drawable/exit"
+                 android:layout_marginStart="10dp"
+                 android:id="@+id/keluar"
+                 android:layout_gravity="center_vertical|start" />
+
+            <LinearLayout
+                 android:layout_height="wrap_content"
+                 android:layout_width="wrap_content"
+                 android:gravity="center"
+                 android:layout_gravity="center"
+                 android:id="@+id/mesin">
+
+                <ImageView
+                     android:layout_height="20dp"
+                     android:layout_width="20dp"
+                     android:src="@drawable/google"
+                     android:id="@+id/gambar_mesin"
+                     android:layout_marginEnd="5dp" />
+
+                <TextView
+                     android:layout_height="wrap_content"
+                     android:layout_width="wrap_content"
+                     android:textStyle="italic"
+                     android:id="@+id/nama_mesin"
+                     android:text="Google" />
+
+            </LinearLayout>
+
+            <ImageView
+                 android:layout_height="30dp"
+                 android:layout_width="30dp"
+                 android:src="@drawable/close"
+                 android:layout_marginEnd="10dp"
+                 android:id="@+id/tutup"
+                 android:layout_gravity="end|center_vertical" />
 
         </FrameLayout>
+
+        <TextView
+             android:layout_height="wrap_content"
+             android:layout_width="wrap_content"
+             android:textSize="16sp"
+             android:fontFamily="@font/bpg_arial_webfont"
+             android:layout_marginTop="20dp"
+             android:layout_gravity="center_horizontal"
+             android:textStyle="bold|italic"
+             android:text="~~ Main Menu ~~" />
+
+        <ScrollView
+             android:layout_height="match_parent"
+             android:layout_width="match_parent">
+
+            <LinearLayout
+                 android:layout_height="match_parent"
+                 android:layout_width="match_parent"
+                 android:orientation="vertical">
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="match_parent"
+                     android:gravity="center_vertical"
+                     android:padding="5dp"
+                     android:layout_margin="10dp"
+                     android:id="@+id/tab">
+
+                    <ImageView
+                         android:layout_height="wrap_content"
+                         android:layout_width="wrap_content"
+                         android:layout_marginEnd="20dp"
+                         android:src="@drawable/list_table"
+                         android:layout_marginStart="10dp" />
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="wrap_content"
+                         android:text="Tab List" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="match_parent"
+                     android:gravity="center_vertical"
+                     android:padding="5dp"
+                     android:layout_margin="10dp"
+                     android:id="@+id/riwayat">
+
+                    <ImageView
+                         android:layout_height="wrap_content"
+                         android:layout_width="wrap_content"
+                         android:layout_marginEnd="20dp"
+                         android:src="@drawable/history"
+                         android:layout_marginStart="10dp" />
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="wrap_content"
+                         android:text="Hitory" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="match_parent"
+                     android:gravity="center_vertical"
+                     android:padding="5dp"
+                     android:layout_margin="10dp"
+                     android:id="@+id/download">
+
+                    <ImageView
+                         android:layout_height="wrap_content"
+                         android:layout_width="wrap_content"
+                         android:layout_marginEnd="20dp"
+                         android:src="@drawable/download"
+                         android:layout_marginStart="10dp" />
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="wrap_content"
+                         android:text="Download" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="match_parent"
+                     android:gravity="center_vertical"
+                     android:padding="5dp"
+                     android:layout_margin="10dp"
+                     android:id="@+id/desktop">
+
+                    <ImageView
+                         android:layout_height="wrap_content"
+                         android:layout_width="wrap_content"
+                         android:layout_marginEnd="20dp"
+                         android:src="@drawable/device_desktop"
+                         android:layout_marginStart="10dp" />
+
+                    <Switch
+                         android:layout_height="wrap_content"
+                         android:layout_width="wrap_content"
+                         android:id="@+id/desktop_switch"
+                         android:text="Mode Desktop" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="match_parent"
+                     android:gravity="center_vertical"
+                     android:padding="5dp"
+                     android:layout_margin="10dp"
+                     android:id="@+id/terjemah">
+
+                    <ImageView
+                         android:layout_height="wrap_content"
+                         android:layout_width="wrap_content"
+                         android:layout_marginEnd="20dp"
+                         android:src="@drawable/translate"
+                         android:layout_marginStart="10dp" />
+
+                    <Switch
+                         android:layout_height="wrap_content"
+                         android:layout_width="wrap_content"
+                         android:id="@+id/terjemah_switch"
+                         android:text="Auto Translate" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </ScrollView>
 
     </LinearLayout>
 

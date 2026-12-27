@@ -36,10 +36,19 @@ class Berkas : RoshActivity(){
     
     private fun Keluar(){
         Dialog(this)
+            .setTitle("Exit File Explorer")
+            .setMessage("You will back Home")
+            .setPositiveButton("exit"){finish()}
+            .setNegativeButton("cancel")
             .show()
     }
     
     private fun Tombol(){
+        backPressedSystem{
+            if(pusat.isDrawerOpen(GravityCompat.START)){
+                pusat.closeDrawer(GravityCompat.START)
+            }else{Keluar()}
+        }
         Click(findViewById<ImageView>(R.id.nav)).one{
              pusat.openDrawer(GravityCompat.START)
         }

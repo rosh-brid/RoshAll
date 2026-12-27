@@ -605,4 +605,9 @@ class Code : RoshActivity() {
 
         tempatAlat.addView(item)
     }
+    
+    private fun PanelCode(){
+        val item = LayoutInflater.from(this).inflate(R.layout.item_panel_coding, null)
+        
+    }
 }

@@ -81,8 +81,13 @@ class Dialog(private val kelas:Activity){
         return this
     }
     
-    fun show(){
+    fun show():Dialog{
         pop.animationStyle = android.R.style.Animation_Dialog
         pop.showAtLocation(kelas.window.decorView, Gravity.CENTER, 0,0)
+        return this
+    }
+    
+    fun dismiss(){
+        pop.dismiss()
     }
 }
