@@ -2,6 +2,9 @@ plugins {
     id("com.android.application")
 }
 
+val kunciPass: String? = System.getenv("KUNCI_PASS")?.takeIf { it.isNotBlank() }
+    ?: rootProject.file("releasePass.txt").takeIf { it.exists() }?.readText()?.trim()
+
 android {
     namespace = "rosh.rosh"
     compileSdk = 36
@@ -17,6 +20,21 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     
+    signingConfigs {
+        create("release") {
+            storeFile = rootProject.file("rosh.jks")
+            storePassword = kunciPass
+            keyAlias = "rosh"
+            keyPassword = kunciPass
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName("release")
+        }
+    }
+
     packaging {
         jniLibs {
             useLegacyPackaging = true

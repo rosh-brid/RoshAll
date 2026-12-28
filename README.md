@@ -1,17 +1,10 @@
-#RoshAll
+# RoshAll
 
-RoshAll is an Android development library written in Kotlin, designed to simplify Android application development through reusable components, utilities, and system integrations.
+A Kotlin library for Android with ready-made widgets, utilities, icons, fonts and a theme, so you can get straight to the core of your app.
 
-Modules
+## Install
 
-Module| Description
-"lib"| Core library containing reusable UI components and Android utilities.
-"gambar"| Image and gallery handling utilities for Android.
-"rosh"| Main application module.
-
-##Installation
-
-Add JitPack to your repositories:
+`settings.gradle.kts`:
 
 ```kotlin
 dependencyResolutionManagement {
@@ -23,127 +16,87 @@ dependencyResolutionManagement {
 }
 ```
 
-Add the library dependency:
+`build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.github.rosh-brid.RoshAll:RoshAll:2.5.0")
+    implementation("com.github.rosh-brid:RoshAll:2.5.0")
 }
 ```
 
-Requirements
+Requires Android 7.0+ (minSdk 24).
 
-- Android SDK 24+
-- Kotlin
-- AndroidX
+## What's inside
 
-Source Code
+| Class | What it does |
+|---|---|
+| `RoshActivity` | Base activity with edge-to-edge insets |
+| `RoshModelActivity` | 3D viewer for `.glb` files (Filament) |
+| `RoshService` | Foreground service (work in progress) |
+| `Dialog` | Popup dialog |
+| `Click` | Click and long-click with animation |
+| `Notification` | Notifications with up to 3 buttons |
+| `Storage` | Storage volumes and file access (SAF) |
+| `Internet` | Connection test and downloads |
+| `RoshFont`, `IconFile` | Font picker and file-type icons |
+| `CodeEditor`, `FolderView`, `TerminalView`, `SnackBar` | Custom views |
+| `Zip` | Not implemented yet |
 
-https://github.com/rosh-brid/RoshAll
+## Examples
 
-License
+Theme (`AndroidManifest.xml`):
 
-See the "LICENSE" (LICENSE) file for licensing information.
-
-##More Library
-
-> CodeEditor
 ```xml
-<lib.widget.CodeEditor/>
+<application android:theme="@style/RoshTheme">
 ```
 
-> TerminalView
-```xml
-<lib.widget.TerminalView/>
-```
-
-> Progressbar Infinity
-```xml
-<lib.widget.SnackBar/>
-```
-
-> TreeView (FolderView)
-```xml
-<lib.widget.FolderView/>
-```
+Dialog (inside an `Activity`):
 
 ```kotlin
-import lib.widget.FolderView
-
-class myClass : RoshActivity(){
-
-    private lateinit var folderView:FolderView
-
-    override fun onCreate(savedInstanceState:Bundle?){
-        super.onCreate(savedInstanceState)
-        setView(R.layout.my_view)
-        folderView = findViewById(R.id.folder_view)
-        
-        folderView.setFile(myfile) //if use file content
-        folderView.setUri(myUri) //if use uri content
-    }
-}
-
-```
-
-> Auto Icon for file
-```kotlin
-import lib.view.IconFile
-
-val img = findViewById<ImageView>(R.id.img)
-val icf = IconFile(this)
-
-icf.setFile(myFile) //if use file
-icf.setUri(myUri) //if use Uri
-
-img.setImageResource(icf.getSource())
-```
-
-> Dialog
-
-```kotlin
-import lib.app.Dialog
-
 Dialog(this)
-    .setTitle("my title")
-    .setMessage("my message")
-    .setPositiveButton("yes"){} //my action
-    .setNegativeButton("cencel") {} //my action
-    .setMoreButton("more"){} // no set = View.gone
+    .setTitle("Exit")
+    .setMessage("Close the app?")
+    .setPositiveButton("Yes") { finish() }
+    .setNegativeButton("Cancel")
     .show()
 ```
-> RoshActivity
+
+Notification (Android 13+ needs the `POST_NOTIFICATIONS` runtime permission):
+
 ```kotlin
-import lib.app.RoshActivity
-
-class MyClass : RoshActivity(){
-    //without edge(auto)
-    override fun onCreate(savedInstanceState:Bundle?){
-        super.onCreate(savedInstanceState)
-        setView(R.layout.mylayout) //setContentView
-        
-        myButton()
-    }
-    
-    private fun myButton(){
-        backPressedSystem{  //rosh library
-            //android system back
-        }
-    }
-}
-
+val notif = Notification(this)
+notif.setTitle("Hello")
+notif.setText("It works")
+notif.start()
 ```
 
-> Hendle Click
-```koltin
-import lib.action.Click
+Click animation:
 
-Click(findViewById<View>(R.id.myview)).one{
-    //one Click
-}
-
-Click(findViewById<View>(R.id.myview)).long{
-    //long Click
-}
-
+```kotlin
+Click(button).one { /* action */ }
 ```
+
+Download:
+
+```kotlin
+Internet(this).download(url, getExternalFilesDir(null)!!.absolutePath) { result ->
+    result.onSuccess { file -> /* use file */ }
+}
+```
+
+Folder view (`folderView` is a `lib.widget.FolderView`):
+
+```kotlin
+folderView.setUri(treeUri)
+folderView.onClickFile { uri -> /* open */ }
+```
+
+Terminal (`terminal` is a `lib.widget.TerminalView`):
+
+```kotlin
+terminal.onRunTerminalListener { command -> terminal.append("run: $command") }
+```
+
+## License
+
+MIT, see [LICENSE](LICENSE). Bundled fonts and third-party icons or logos keep their own licenses.

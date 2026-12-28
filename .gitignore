@@ -1,0 +1,7 @@
+
+*.jks
+releasePass.txt
+*.b64
+.gradle/
+build/
+.acside/
