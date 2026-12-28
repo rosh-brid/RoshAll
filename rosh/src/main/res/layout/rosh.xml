@@ -292,6 +292,31 @@
 
                 </LinearLayout>
 
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="wrap_content"
+                     android:gravity="center"
+                     android:layout_margin="10dp"
+                     android:padding="5dp"
+                     android:orientation="vertical"
+                     android:id="@+id/model">
+
+                    <ImageView
+                         android:layout_height="25dp"
+                         android:layout_width="25dp"
+                         android:src="@drawable/rotate_3d" />
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="80dp"
+                         android:gravity="center"
+                         android:textSize="14sp"
+                         android:maxLines="1"
+                         android:textStyle="italic"
+                         android:text="@string/judul_model" />
+
+                </LinearLayout>
+
             </GridLayout>
 
         </ScrollView>

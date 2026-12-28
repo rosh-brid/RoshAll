@@ -50,6 +50,7 @@ dependencies {
     implementation(project(":terminal"))
     implementation(project(":code"))
     implementation(project(":asisten"))
+    implementation(project(":model"))
 
     implementation("androidx.constraintlayout:constraintlayout:2.2.1")
     implementation("androidx.appcompat:appcompat:1.7.1")

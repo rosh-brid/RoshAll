@@ -326,5 +326,9 @@ class Rosh : RoshActivity(){
         Click(findViewById<LinearLayout>(R.id.asisten)).one {
             startActivity(Intent(this, rosh.ai.Asisten::class.java))
         }
+        
+        Click(findViewById<LinearLayout>(R.id.model)).one {
+            startActivity(Intent(this, rosh.model.ModelViewActivity::class.java))
+        }
     }
 }

@@ -60,6 +60,9 @@ dependencies {
     implementation("com.google.android.material:material:1.14.0")
     implementation("androidx.activity:activity:1.14.0-alpha03")
     implementation("androidx.annotation:annotation:1.7.0")
+    implementation("com.google.android.filament:filament-android:1.75.1")
+    implementation("com.google.android.filament:filament-utils-android:1.75.1")
+    implementation("androidx.activity:activity-ktx:1.13.1")
 }
 
 publishing {
